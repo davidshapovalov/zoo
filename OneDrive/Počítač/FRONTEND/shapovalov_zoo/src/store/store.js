@@ -6,6 +6,9 @@ export const useZooStore = defineStore('zoo', {
         tickets: [],
         cart: []
     }),
+    getters: {
+        cart_count: (state) => state.cart.length
+    },
     actions: {
         addAnimal(animal) {
             this.animals.push(animal)
