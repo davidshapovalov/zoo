@@ -1,21 +1,15 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import Home from '../views/Home.vue'
-import Animals from '../views/Animals.vue'
-import Activities from '../views/Activities.vue'
-import Tickets from '../views/Tickets.vue'
-import Information from '../views/Information.vue'
+import { createRouter, createWebHashHistory } from 'vue-router'
 
 const routes = [
-    { path: '/', component: Home },
-    { path: '/animals', component: Animals },
-    { path: '/activities', component: Activities },
-    { path: '/tickets', component: Tickets },
-    { path: '/information', component: Information }
+    { path: '/', component: () => import('../views/Home.vue') },
+    { path: '/animals', component: () => import('../views/Animals.vue') },
+    { path: '/activities', component: () => import('../views/Activities.vue') },
+    { path: '/tickets', component: () => import('../views/Tickets.vue') },
+    { path: '/information', component: () => import('../views/Information.vue') },
+    { path: '/:pathMatch(.*)*', component: () => import('../views/No.vue') }
 ]
 
-const router = createRouter({
-    history: createWebHistory(),
+export default createRouter({
+    history: createWebHashHistory(),
     routes
 })
-
-export default router
