@@ -1,11 +1,13 @@
 <script>
 import Navbar from './components/Navbar.vue'
 import Footer from './components/Footer.vue'
+import News from './components/News.vue'
 
 export default {
   components: {
     Navbar,
-    Footer
+    Footer,
+    News
   }
 }
 </script>
@@ -14,13 +16,20 @@ export default {
   <div id="app">
     <Navbar />
 
-    <main class="container my-4">
-      <router-view />
+    <main class="main-layout">
+      <section class="content">
+        <router-view />
+      </section>
+
+      <aside class="sidebar">
+        <News />
+      </aside>
     </main>
 
     <Footer />
   </div>
 </template>
+
 
 <style scoped>
 main {

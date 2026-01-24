@@ -1,39 +1,212 @@
 @import './base.css';
 
 body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
+    padding-top: 20px;
 }
 
-#app {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 2rem;
-    font-weight: normal;
-}
-
-a, .green {
-    text-decoration: none;
-    color: hsla(160, 100%, 37%, 1);
-    transition: 0.4s;
-    padding: 3px;
-}
-
-@media (hover: hover) {
-    a:hover {
-        background-color: hsla(160, 100%, 37%, 0.2);
-    }
-}
-
-@media (min-width: 1024px) {
-    #app {
-        display: block;
-        padding: 2rem 3rem;
-    }
-}
-
-main {
+.main-layout {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 1.5rem;
     min-height: 70vh;
+    padding: 1rem;
 }
 
+.content {
+    background: #f0fcf5;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.sidebar {
+    background: #e6f9ef;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+@media (max-width: 992px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.animal-card {
+    margin-bottom: 20px;
+    border-radius: 0.25rem;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.animal-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+}
+
+.card-img-overlay > div {
+    background-color: rgba(40, 167, 69, 0.8);
+    color: #fff;
+    font-weight: 600;
+    width: 100%;
+    text-align: center;
+    padding: 0.25rem 0;
+}
+
+.card-body {
+    border-top: 1px solid #28a745;
+    background-color: #e6f4ea;
+    color: #155724;
+}
+
+
+.card-body .btn-secondary {
+    background-color: #28a745;
+    border-color: #28a745;
+    color: #fff;
+}
+
+.card-body .btn-secondary:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+}
+
+.news-card {
+    background-color: #f0fcf5;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.15);
+}
+
+.news-title {
+    text-align: center;
+    color: #28a745;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    margin-top: 2rem;
+}
+
+.news-item {
+    background: #ffffff;
+    border-left: 4px solid #28a745;
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.news-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.25);
+}
+
+.news-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: #155724;
+}
+
+.news-icon {
+    font-size: 1.3rem;
+}
+
+.news-description {
+    font-size: 0.9rem;
+    color: #495057;
+    margin: 0.4rem 0;
+}
+
+.news-date {
+    font-size: 0.75rem;
+    color: #6c757d;
+    display: block;
+    text-align: right;
+}
+
+.zoo-navbar {
+    background: linear-gradient(90deg, #28a745, #218838);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+}
+
+.zoo-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+    margin-left: 0.5rem;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.zoo-navbar .nav-link:hover {
+    color: #ffffff;
+}
+
+.zoo-navbar .nav-link.router-link-active {
+    color: #ffffff;
+    border-bottom: 2px solid #ffffff;
+}
+
+
+.zoo-footer {
+    background: linear-gradient(90deg, #28a745, #218838);
+    color: #fff;
+    font-weight: 500;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 0.75rem 0;
+    z-index: 1000;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.zoo-footer p {
+    margin: 0.2rem 0;
+}
+
+.zoo-footer .small {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+
+
+
+
+
+
+
+.contact-card {
+    background-color: #f0fcf5;
+    border-left: 5px solid #28a745;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(40, 167, 69, 0.3);
+}
+
+.contact-card ul li {
+    font-size: 1rem;
+    color: #155724;
+}
+
+.contact-card h5 {
+    color: #28a745;
+    font-weight: 600;
+}
+
+.contact-card a {
+    transition: transform 0.2s ease;
+}
+
+.contact-card a:hover {
+    transform: translateY(-2px);
+}
