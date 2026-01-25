@@ -1,4 +1,5 @@
 <script>
+import { ref } from 'vue'
 import { useZooStore } from '../store/store'
 import AnimalCard from '../components/AnimalCard.vue'
 
@@ -7,6 +8,7 @@ export default {
   components: { AnimalCard },
   setup() {
     const zoo_store = useZooStore()
+    const opened_id = ref(null)
 
     if (zoo_store.animals.length === 0) {
       zoo_store.animals = [
@@ -67,22 +69,34 @@ export default {
       ]
     }
 
-    return { zoo_store }
+    const check = (id) => {
+      opened_id.value = opened_id.value === id ? null : id
+    }
+
+    return {
+      zoo_store,
+      opened_id,
+      check
+    }
   }
 }
 </script>
 
 <template>
   <div class="container mt-4">
-    <h2 class="mb-4 text-center text-success display-6 fw-bold">Animals:</h2>
+    <h2 class="mb-4 text-center text-success display-6 fw-bold">Animals</h2>
 
     <div class="row row-cols-3 g-4">
-      <div class="col" v-for="animal in zoo_store.animals" :key="animal.id">
-        <AnimalCard :animal="animal" />
+      <div class="col"
+          v-for="animal in zoo_store.animals"
+          :key="animal.id"
+      >
+        <AnimalCard
+            :animal="animal"
+            :opened="opened_id === animal.id"
+            @toggle="check"
+        />
       </div>
     </div>
   </div>
 </template>
-
-
-

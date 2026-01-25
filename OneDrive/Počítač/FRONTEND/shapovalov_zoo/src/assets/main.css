@@ -30,18 +30,7 @@ body {
     }
 }
 
-.animal-card {
-    margin-bottom: 20px;
-    border-radius: 0.25rem;
-    overflow: hidden;
-    transition: transform 0.3s, box-shadow 0.3s;
-    cursor: pointer;
-}
 
-.animal-card:hover {
-    transform: scale(1.02);
-    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
-}
 
 .card-img-overlay > div {
     background-color: rgba(40, 167, 69, 0.8);
