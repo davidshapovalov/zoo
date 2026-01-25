@@ -1,12 +1,16 @@
 <script>
+import RestaurantImg from '@/assets/img/restaurant.jpg'
+import PlaygroundImg from '@/assets/img/playground.jpg'
+import SafariImg from '@/assets/img/safari.jpg'
+
 export default {
   name: 'ActivityDetails',
   data() {
     return {
       allActivities: [
-        { id: 'restaurant', name: 'Zoo Restaurant', image: '/src/assets/img/restaurant.jpg', description: 'Enjoy meals surrounded by animals!' },
-        { id: 'playground', name: 'Kids Playground', image: '/src/assets/img/playground.jpg', description: 'Fun area for children to play safely.' },
-        { id: 'safari', name: 'Safari Tour', image: '/src/assets/img/safari.jpg', description: 'See animals up close on our safari tour.' }
+        { id: 'restaurant', name: 'Zoo Restaurant', image: RestaurantImg, description: 'Enjoy meals surrounded by animals!' },
+        { id: 'playground', name: 'Kids Playground', image: PlaygroundImg, description: 'Fun area for children to play safely.' },
+        { id: 'safari', name: 'Safari Tour', image: SafariImg, description: 'See animals up close on our safari tour.' }
       ]
     }
   },

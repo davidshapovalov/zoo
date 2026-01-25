@@ -1,12 +1,16 @@
 <script>
+import RestaurantImg from '@/assets/img/restaurant.jpg'
+import PlaygroundImg from '@/assets/img/playground.jpg'
+import SafariImg from '@/assets/img/safari.jpg'
+
 export default {
   name: "Activities",
   data() {
     return {
       activities: [
-        { id: 'restaurant', name: 'Zoo Restaurant', image: '/src/assets/img/restaurant.jpg' },
-        { id: 'playground', name: 'Kids Playground', image: '/src/assets/img/playground.jpg' },
-        { id: 'safari', name: 'Safari Tour', image: '/src/assets/img/safari.jpg' }
+        { id: 'restaurant', name: 'Zoo Restaurant', image: RestaurantImg },
+        { id: 'playground', name: 'Kids Playground', image: PlaygroundImg },
+        { id: 'safari', name: 'Safari Tour', image: SafariImg }
       ]
     }
   },
