@@ -1,29 +1,30 @@
 <script lang="ts">
-import { defineComponent, onMounted } from 'vue'
+import { defineComponent } from 'vue'
 import Contacts from '../components/Contacts.vue'
 import { useTicketStore, Ticket } from '../store/tickets'
 
 export default defineComponent({
   name: "Tickets",
   components: { Contacts },
-  setup() {
-    const store = useTicketStore()
-
-    onMounted(() => {
-      store.loadTickets()
-      store.loadCart()
-    })
-
-    const addToCart = (ticket: Ticket) => {
-      store.addToCart(ticket)
+  data() {
+    return {
+      store: useTicketStore() as ReturnType<typeof useTicketStore>
+      // должны знать точный тип для тайпскрипта
+      // крч с ретёрном автокомпилер лучше заполняет геттеры и т.д
+    }
+  },
+  created() {
+    this.store.loadTickets()
+    this.store.loadCart()
+  },
+  methods: {
+    addToCart(ticket: Ticket) {
+      this.store.addToCart(ticket)
       alert(`${ticket.name} added to cart!`)
+    },
+    removeFromCart(index: number) {
+      this.store.removeFromCart(index)
     }
-
-    const removeFromCart = (id: number) => {
-      store.removeFromCart(id)
-    }
-
-    return { store, addToCart, removeFromCart }
   }
 })
 </script>
@@ -48,9 +49,11 @@ export default defineComponent({
     <div class="mb-4">
       <h4>Cart ({{ store.cartCount }} items): ${{ store.cartTotal }}</h4>
       <ul class="list-group">
-        <li class="list-group-item d-flex justify-content-between align-items-center" v-for="item in store.cart" :key="item.id">
+        <li class="list-group-item d-flex justify-content-between align-items-center"
+            v-for="(item, index) in store.cart"
+            :key="index">
           {{ item.name }} - ${{ item.price }}
-          <button class="btn btn-sm btn-danger" @click="removeFromCart(item.id)">Remove</button>
+          <button class="btn btn-sm btn-danger" @click="removeFromCart(index)">Remove</button>
         </li>
       </ul>
     </div>
@@ -60,6 +63,6 @@ export default defineComponent({
 </template>
 
 <style scoped>
-.card { cursor: pointer; transition: transform 0.2s; }
-.card:hover { transform: scale(1.03); }
+  .card { cursor: pointer; transition: transform 0.2s; }
+  .card:hover { transform: scale(1.03); }
 </style>

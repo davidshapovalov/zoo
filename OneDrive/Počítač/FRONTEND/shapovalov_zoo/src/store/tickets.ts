@@ -1,4 +1,6 @@
 import { defineStore } from 'pinia'
+// прикол из библиотеки пинья
+// чтобы создать само хранилище - стор
 
 export interface Ticket {
     id: number
@@ -7,16 +9,21 @@ export interface Ticket {
     description: string
 }
 
+// вот и создаём через ДЕФАЙН СТОР наш пинья с ником тикетс
 export const useTicketStore = defineStore('tickets', {
+    // наше состояние
     state: () => ({
+        // массивы обьектов
         tickets: [] as Ticket[],
         cart: [] as Ticket[]
     }),
     getters: {
         cartCount: (state) => state.cart.length,
         cartTotal: (state) => state.cart.reduce((sum, t) => sum + t.price, 0)
+        // посчитать фулл суму всех в корзине
     },
     actions: {
+        // наши билеты чтобы загружать
         loadTickets() {
             this.tickets = [
                 { id: 1, name: 'Adult Ticket', price: 20, description: 'Standard adult ticket' },
@@ -25,21 +32,33 @@ export const useTicketStore = defineStore('tickets', {
             ]
         },
         addToCart(ticket: Ticket) {
-            this.cart.push(ticket)
-            this.saveCart()
+            this.cart.push(ticket) // добавляем в корзину
+            this.saveCart() //
         },
-        removeFromCart(ticketId: number) {
-            this.cart = this.cart.filter(t => t.id !== ticketId)
+        removeFromCart(index: number) {
+            // берём индекс чтобы удалять без проблем
+            this.cart.splice(index, 1)
+            // сплайс удаляет ровно 1 элемент с индексом
+            // ибо индекс на странице и в массиве совпадает
+            // возращает удалённые элементы
             this.saveCart()
         },
 
         saveCart() {
             localStorage.setItem('ticketCart', JSON.stringify(this.cart))
+            // JSON.stringify(this.cart) массив нащ делает в строку СТРИНГ типо
+            // '[{"id":1,"name":"Adult Ticket","price":20,"description":"Standard adult ticket"}, ...]'
+            // localStorage.setItem('ticketCart', сохраняет в локал хранилище браузера
+            // возращает ВОЙД
         },
         loadCart() {
             const saved = localStorage.getItem('ticketCart')
-            if (saved) {
-                this.cart = JSON.parse(saved)
+            // пытаеться получить по ключу наш СТРИНГ
+            // возращает или СТРИНГ или ВОЙД
+            if (saved) { // если хотябы что-то есть
+                this.cart = JSON.parse(saved) as Ticket[]
+                //  JSON.parse(saved) возращает тип ЭНИ    обратно из СТРИНГА в массив обьектов
+                // поэтому уточняем шо ТИКЕТ массив ибо ТайпСкрипт не шарит
             }
         }
     }

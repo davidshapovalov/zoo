@@ -1,17 +1,11 @@
 <script>
 export default {
   name: "AnimalCard",
-  props: {
-    animal: {
-      type: Object,
-      required: true
-    },
-    opened: {
-      type: Boolean,
-      required: true
-    }
+  props: { // ПРОПС - данные которые передаёт родитель дочерним обьектам
+    animal: { type: Object, required: true }, //обьекты с инфой про животных и РЕКВАЙРЕД обязан передать
+    opened: { type: Boolean, required: true }
   },
-  emits: ['toggle']
+  emits: ['toggle']   // ловим в родительском классе это значение
 }
 </script>
 

@@ -10,14 +10,19 @@ export default {
       ]
     }
   },
-  computed: {
+  computed: { // само по себе посчитало, ну просто скрипт, не функция
     activity() {
       return this.allActivities.find(a => a.id === this.$route.params.activityId)
+      //$route это текущий маршрут
+      // params = {activityId: 'restaurant'  типо такого, поэтому он берёт параметры
+      // файнд ищёт подходящее первое попавшееся айди
+      // возращает или обьект или undefined
     }
   },
   methods: {
     go_back() {
       this.$router.push('/activities')
+      //   пуш ничего не возращает. ПЕРЕВОДИТ по роутеру назад
     }
   }
 }

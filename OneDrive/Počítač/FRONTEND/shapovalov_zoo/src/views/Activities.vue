@@ -13,6 +13,7 @@ export default {
   methods: {
     go_podstranka(id) {
       this.$router.push(`/activities/${id}`)
+    //   пуш ничего не возращает. ПЕРЕВОДИТ по роутеру на ЧИЛДРЕНА по айди
     }
   }
 }
